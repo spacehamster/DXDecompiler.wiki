@@ -58,6 +58,7 @@ There are a number of issues and goals that make directly translating shader byt
 * Should the format be a AST or a list of instructions that operate on registers?
 * Should destination registers be part of the IR format?
 * How should declarations be implemented?
+* How should IR passes be structured (lifting passes, type reconstruction passes)?
 
 # Details
 
