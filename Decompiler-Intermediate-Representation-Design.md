@@ -1002,3 +1002,44 @@ declare %class.matrix.float.2.2 @"\01?RotateMat@@YA?AV?$matrix@M$01$01@@V1@II@Z"
 
 declare void @"\01?StoreOutputMat@@YAXV?$matrix@M$01$01@@I@Z"(%class.matrix.float.2.2, i32) #0
 ```
+## SM6 only allows for unstructued control flow
+SM6 only allows for jumps (br statements) and switch statements. Loops and if statements are converted to these primatives
+```hlsl
+float main(float2 a : A, int3 b : B) : SV_Target
+{
+  float s = 0;
+  [loop]
+  for(int i = 0; i < b.x; i++) {
+    s += a.x;
+  }
+
+  return s;
+}
+```
+```
+define void @main() {
+  %1 = call i32 @dx.op.loadInput.i32(i32 4, i32 1, i32 0, i8 0, i32 undef)  ; LoadInput(inputSigId,rowIndex,colIndex,gsVertexAxis)
+  %2 = call float @dx.op.loadInput.f32(i32 4, i32 0, i32 0, i8 0, i32 undef)  ; LoadInput(inputSigId,rowIndex,colIndex,gsVertexAxis)
+  %3 = icmp sgt i32 %1, 0
+  br i1 %3, label %4, label %12
+
+; <label>:4                                       ; preds = %0
+  br label %5
+
+; <label>:5                                       ; preds = %5, %4
+  %6 = phi float [ %8, %5 ], [ 0.000000e+00, %4 ]
+  %7 = phi i32 [ %9, %5 ], [ 0, %4 ]
+  %8 = fadd fast float %6, %2
+  %9 = add nuw nsw i32 %7, 1
+  %10 = icmp eq i32 %9, %1
+  br i1 %10, label %11, label %5, !llvm.loop !14
+
+; <label>:11                                      ; preds = %5
+  br label %12
+
+; <label>:12                                      ; preds = %11, %0
+  %13 = phi float [ 0.000000e+00, %0 ], [ %8, %11 ]
+  call void @dx.op.storeOutput.f32(i32 5, i32 0, i32 0, i8 0, float %13)  ; StoreOutput(outputSigId,rowIndex,colIndex,value)
+  ret void
+}
+```
