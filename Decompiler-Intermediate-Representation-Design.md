@@ -31,6 +31,7 @@
   * [SM6 operations are scalarized](#sm6-operations-are-scalarized)
   * [SM6 operates on resource handles rather then resource registers](#sm6-operates-on-resource-handles-rather-then-resource-registers)
   * [SM6 supports function calls in library shaders](#sm6-supports-function-calls-in-library-shaders)
+  * [SM6 only allows for unstructured control flow][#sm6-only-allows-for-unstructured-control-flow]
 
 # Design Considerations
 
@@ -1002,7 +1003,7 @@ declare %class.matrix.float.2.2 @"\01?RotateMat@@YA?AV?$matrix@M$01$01@@V1@II@Z"
 
 declare void @"\01?StoreOutputMat@@YAXV?$matrix@M$01$01@@I@Z"(%class.matrix.float.2.2, i32) #0
 ```
-## SM6 only allows for unstructued control flow
+## SM6 only allows for unstructured control flow
 SM6 only allows for jumps (br statements) and switch statements. Loops and if statements are converted to these primatives
 ```hlsl
 float main(float2 a : A, int3 b : B) : SV_Target
