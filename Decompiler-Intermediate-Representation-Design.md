@@ -58,8 +58,10 @@ There are a number of issues and goals that make directly translating shader byt
 * How closely should the IR format resemble HLSL vs bytecode?
 * Should the format be a AST or a list of instructions that operate on registers?
 * Should destination registers be part of the IR format?
+* Should the format be a tree structure or a list?
 * How should declarations be implemented?
 * How should IR passes be structured (lifting passes, type reconstruction passes)?
+* How should a mapping between assembly instructions and hlsl instructions be maintained during transforms.
 
 # Details
 
